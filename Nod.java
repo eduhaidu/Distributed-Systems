@@ -40,7 +40,7 @@ public class Nod {
                     System.out.println("Mesajul a completat inelul si a revenit la origine!");
                 } else {
                     //Mesajul se trimite mai departe catre urmatorul proces
-                    try (Socket next = new Socket("localhost", portUrmator)) {
+                    try (Socket next = new Socket("192.168.1.23", portUrmator)) {
                         PrintWriter output = new PrintWriter(next.getOutputStream(), true);
                         output.println(mesaj);
                     }
