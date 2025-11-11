@@ -1,0 +1,33 @@
+#!/bin/zsh
+
+# Test script for Bully algorithm
+# This demonstrates running 3 processes where P3 (highest ID) should become coordinator
+
+echo "========================================="
+echo "Testing Bully Algorithm with 3 processes"
+echo "========================================="
+echo ""
+echo "Instructions:"
+echo "1. Open 3 separate terminals"
+echo "2. Run each command below in a different terminal"
+echo "3. Watch as Process 3 becomes the coordinator"
+echo ""
+echo "Terminal 1 (Process 1):"
+echo "java Bully 1 localhost 5001 2 localhost 5002 3 localhost 5003"
+echo ""
+echo "Terminal 2 (Process 2):"
+echo "java Bully 2 localhost 5002 1 localhost 5001 3 localhost 5003"
+echo ""
+echo "Terminal 3 (Process 3 - highest ID):"
+echo "java Bully 3 localhost 5003 1 localhost 5001 2 localhost 5002"
+echo ""
+echo "========================================="
+echo "What happens:"
+echo "- All 3 processes start and wait 5 seconds"
+echo "- All initiate elections"
+echo "- P1 sends ELECTION to P2 and P3"
+echo "- P2 sends ELECTION to P3"
+echo "- P3 has no higher processes, becomes coordinator"
+echo "- P3 sends COORDINATOR to P1 and P2"
+echo "- P1 and P2 accept P3 as coordinator"
+echo "========================================="
